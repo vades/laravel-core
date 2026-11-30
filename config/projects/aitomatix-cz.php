@@ -19,7 +19,8 @@ $myAppNav = [
         'isExternal' => false,
     ],
     'service' => [
-        'name' => 'serviceIndex',
+        //'name' => 'serviceIndex',
+        'anchor' => '#home-services',
         'label' => 'app.nav.services',
         'hasIcon' => 'service',
         'uri' => 'service',
@@ -33,7 +34,8 @@ $myAppNav = [
         'isExternal' => false,
     ],
     'contact' => [
-        'name' => 'pageItem',
+        //'name' => 'pageItem',
+        'anchor' => '#home-contact',
         'label' => 'app.nav.contact',
         'hasIcon' => 'contact',
         'uri' => 'contact',
@@ -41,7 +43,8 @@ $myAppNav = [
         'params' => ['slug' => 'kontakt'],
     ],
     'about' => [
-        'name' => 'pageItem',
+        //'name' => 'pageItem',
+        'anchor' => '#home-about',
         'label' => 'app.nav.about',
         'hasIcon' => 'info-circle',
         'uri' => 'about',
@@ -68,23 +71,23 @@ return [
     'gatMeasurementId' => env('MY_AITOMATIX_GTAG_MEASUREMENT_ID'),
     'headerWidgets' => ['searchInContentType' => false, 'articleCategories' => false],
     'headerNav' => [
-        $myAppNav['about'],
         $myAppNav['service'],
-        $myAppNav['reference'],
+        $myAppNav['about'],
+        /* $myAppNav['reference'], */
         $myAppNav['contact'],
 
     ],
     'drawerNav' => [
-        $myAppNav['home'],
+        /*  $myAppNav['home'], */
         $myAppNav['service'],
-        $myAppNav['reference'],
+        /*  $myAppNav['reference'], */
         $myAppNav['about'],
         $myAppNav['contact'],
     ],
     'footerNav' => [
-        $myAppNav['home'],
+        /* $myAppNav['home'], */
         $myAppNav['service'],
-        $myAppNav['reference'],
+        /* $myAppNav['reference'], */
         $myAppNav['about'],
         $myAppNav['contact'],
     ],

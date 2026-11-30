@@ -10,10 +10,24 @@
             </div>
             <div class="my-drawer-menu-horizontal">
                 <ul class="menu menu-horizontal">
-                    @foreach(config('myapp.headerNav') as $key => $val)
-                        <li class="my-menu-item {{$val['name'].'-'.$val['uri']}} item-{{$key}}">
-                            <a title="{{ __($val['label'] ?? '') }}" href="{{ route($val['name'], $val['params'] ?? []) }}" >{{ __($val['label'] ?? '') }}</a></li>
+                    @foreach (config('myapp.headerNav') as $key => $val)
+                        @php
+                            $hasRoute = filled($val['name'] ?? null);
 
+                            $href = $hasRoute ? route($val['name'], $val['params'] ?? []) : $val['anchor'] ?? '#';
+
+                            $label = __($val['label'] ?? '');
+
+                            $classes = collect([
+                                'my-menu-item',
+                                ($val['name'] ?? 'anchor') . '-' . ($val['uri'] ?? $key),
+                                'item-' . $key,
+                            ])->implode(' ');
+                        @endphp
+
+                        <li class="{{ $classes }}">
+                            <a title="{{ $label }}" href="{{ $href }}">{{ $label }}</a>
+                        </li>
                     @endforeach
                 </ul>
             </div>
@@ -23,10 +37,24 @@
     <div class="drawer-side">
         <label for="my-drawer-1" aria-label="close sidebar" class="drawer-overlay"></label>
         <ul class="menu">
-            @foreach(config('myapp.headerNav') as $key => $val)
-                <li class="my-menu-item {{$val['name'].'-'.$val['uri']}} item-{{$key}}">
-                    <a title="{{ __($val['label'] ?? '') }}" href="{{ route($val['name'], $val['params'] ?? []) }}" >{{ __($val['label'] ?? '') }}</a></li>
+            @foreach (config('myapp.headerNav') as $key => $val)
+                @php
+                    $hasRoute = filled($val['name'] ?? null);
 
+                    $href = $hasRoute ? route($val['name'], $val['params'] ?? []) : $val['anchor'] ?? '#';
+
+                    $label = __($val['label'] ?? '');
+
+                    $classes = collect([
+                        'my-menu-item',
+                        ($val['name'] ?? 'anchor') . '-' . ($val['uri'] ?? $key),
+                        'item-' . $key,
+                    ])->implode(' ');
+                @endphp
+
+                <li class="{{ $classes }}">
+                    <a title="{{ $label }}" href="{{ $href }}">{{ $label }}</a>
+                </li>
             @endforeach
         </ul>
     </div>

@@ -5,14 +5,14 @@
 }
 
 .my-widget-hero {
-    @apply flex items-center justify-between;
+    @apply md:flex items-center justify-between;
 
     > div {
-        @apply w-1/2;
+        @apply w-full md:w-1/2;
     }
 
     > div:last-child {
-        @apply flex justify-end;
+        @apply md:flex md:justify-end;
     }
 
     h1 {
@@ -29,7 +29,7 @@
 }
 
 .my-widget-feature {
-    @apply bg-base-100 w-96 shadow-sm;
+    @apply bg-base-100 shadow-sm;
 
     .card-body {
         @apply items-center text-center;

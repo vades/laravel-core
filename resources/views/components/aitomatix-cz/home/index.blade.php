@@ -6,12 +6,12 @@
         </x-ui.my-jumbotron>
     </x-slot>
 
-    <section class="my-homepage-section my-homepage-features">
+    <section id="home-services" class="my-homepage-section my-homepage-features">
         {!! widget('home-features') !!}
     </section>
 
 
-    <section class="my-homepage-section">
+    <section id="home-about" class="my-homepage-section">
         {!! widget('home-reference', ['class' => 'my-homepage-experience']) !!}
     </section>
 
@@ -29,7 +29,7 @@
     @endif --}}
 
 
-    <section class="my-homepage-section">
+    <section id="home-contact" class="my-homepage-section">
         {!! widget('home-contact-form', ['class' => 'my-homepage-contact-form']) !!}
     </section>
 

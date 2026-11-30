@@ -185,18 +185,20 @@ p {
     }
     .my-widget-contact-form {
         @apply bg-bcg-base p-4 rounded-md;
+
         .my-widget-body {
-            @apply flex flex-wrap gap-4;
+            @apply md:flex md:flex-wrap md:gap-4;
         }
+
         .my-widget-body > * {
-            @apply flex-1 min-w-0;
+            @apply md:flex-1 md:min-w-0;
         }
     }
 }
 
 .my-homepage-features {
     .my-widget-body {
-        @apply grid gap-2 sm:grid-cols-2 lg:grid-cols-3 my-8;
+        @apply grid gap-2 sm:grid-cols-2 lg:grid-cols-4 my-8;
     }
 }
 
