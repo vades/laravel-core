@@ -2,17 +2,28 @@
 
 namespace App\Services\Widgets;
 
+use Illuminate\Http\Request;
 use App\Models\Widget;
 use Illuminate\Support\Facades\Cache;
+use App\Services\DomainManagerService;
 
 class WidgetManager
 {
+
+    public function __construct(
+        private readonly DomainManagerService $domainManager
+    ) {}
+
     public function render(
         string $slug,
         array $options = []
+
     ): string {
+        $locale = app()->getLocale();
+        $projectSlug = $this->domainManager->getSlug();
+        $cacheKey = "widget:{$slug}:{$projectSlug}:{$locale}";
         $widget = Cache::remember(
-            "widget:{$slug}",
+            $cacheKey,
             now()->addHour(),
             fn() => Widget::query()
                 ->publishedByType()
