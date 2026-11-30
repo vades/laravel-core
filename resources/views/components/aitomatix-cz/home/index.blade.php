@@ -16,16 +16,17 @@
     </section>
 
     <section class="my-homepage-section">
-        {!! widget('home-reference-carousel', ['view' => 'reference-carousel']) !!}
+        {!! widget('home-reference-carousel') !!}
+        {{-- {!! widget('home-reference-carousel', ['view' => 'reference-carousel']) !!} --}}
     </section>
 
-
+    {{--
 
     @if ($articles->isNotEmpty())
         <section class="my-homepage-section">
             <x-vades.home.articles :articles="$articles" />
         </section>
-    @endif
+    @endif --}}
 
 
     <section class="my-homepage-section">
